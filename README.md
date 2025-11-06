@@ -1,6 +1,6 @@
 # ClearCompany Design System
 
-A comprehensive design system documentation portal built with Nest.js, React, Vite, and TypeScript. This project provides a marketing-friendly hub for the ClearCompany design system, similar to Workday Canvas.
+A comprehensive design system documentation portal built with Nest.js, React, Vite, and TypeScript. This project provides a marketing-friendly hub for the ClearCompany design system with an interactive component library showcase, featuring a persistent left sidebar navigation and full integration with ClearCo UI.
 
 ## Project Structure
 
@@ -37,9 +37,11 @@ pnpm --filter server start:dev
 pnpm --filter site dev
 ```
 
-The site will be available at **http://localhost:5173**
+The site will be available at **http://localhost:5175**
 
 The backend API runs on **http://localhost:3001**
+
+**Note:** The dev server port may vary. Check the terminal output for the actual port.
 
 ### Development
 
@@ -55,7 +57,7 @@ This starts the Nest.js backend on port 3001 with hot-reload enabled.
 ```bash
 pnpm --filter site dev
 ```
-This starts the Vite dev server on port 5173 with HMR (Hot Module Replacement).
+This starts the Vite dev server with HMR (Hot Module Replacement).
 
 #### Option 2: Quick development script
 
@@ -71,13 +73,14 @@ If this is your first time running the project:
 1. **Install dependencies:** `pnpm install`
 2. **Build shared packages:** `pnpm --filter @cc/design-content-model build`
 3. **Start both servers** as described above
-4. **Visit** http://localhost:5173
+4. **Visit** the URL shown in the terminal (typically http://localhost:5175)
 
 ### Troubleshooting
 
-- **Port already in use:** Make sure ports 3001 and 5173 are not being used by other applications
+- **Port already in use:** Make sure port 3001 (backend) is not being used. Frontend will automatically find an available port
 - **TypeScript errors:** Run `pnpm --filter @cc/design-content-model build` to rebuild the shared package
 - **Module not found errors:** Try `pnpm install` again to ensure all dependencies are installed
+- **CORS errors:** Ensure both frontend and backend servers are running. The backend CORS is configured for ports 5173 and 5175
 
 ### Building for Production
 
@@ -88,20 +91,35 @@ pnpm build
 
 ## Features
 
+- **Interactive Component Library**: Comprehensive showcase of all ClearCo UI components with live examples
+- **Sticky Left Sidebar Navigation**: Persistent, collapsible navigation menu that stays visible while scrolling
 - **Content Management**: MDX-based content with frontmatter support
 - **Component Documentation**: Integration-ready for Storybook embeds
 - **Design Resources**: Figma file references and download links
 - **Accessibility Guidelines**: Public-facing documentation
-- **Responsive Layout**: Mobile-friendly design inspired by Workday Canvas
+- **Responsive Layout**: Full-width header and flexible sidebar layout
 - **Type-Safe**: Full TypeScript coverage across frontend and backend
+- **ClearCo UI Integration**: Complete integration with the ClearCompany component library
 
 ## Technology Stack
 
 - **Backend**: Nest.js, TypeScript, gray-matter
-- **Frontend**: React 19, Vite, React Router, TanStack Query
-- **UI Framework**: Mantine 8.1.1 (Direct usage)
-- **Styling**: Mantine core styles
+- **Frontend**: React 18, Vite, React Router v7, TanStack Query
+- **UI Framework**: ClearCo UI 0.5.4 (built on Mantine 8.1.1)
+- **Styling**: ClearCo UI theme system with ClearCompany design tokens
 - **Content**: MDX with remark-gfm
+
+## Layout Architecture
+
+The site uses a custom flexbox layout with:
+
+- **Full-width header**: Spans the entire viewport with ClearCompany branding
+- **Sticky left sidebar**: 260px wide navigation that remains visible while scrolling
+  - Collapsible sections for organized navigation
+  - Active state indicators
+  - Smooth scroll to section anchors on the Components page
+- **Main content area**: Flexible width with light gray background
+- **Sticky positioning**: Sidebar sticks 64px from top (below header) with independent scroll
 
 ## Adding Content
 
@@ -122,29 +140,34 @@ hero:
 Write your content here using Markdown.
 ```
 
-## UI Framework
+## ClearCo UI Integration
 
-This project currently uses **Mantine** directly for UI components. ClearCo UI is available in the workspace for future integration.
+This project uses **ClearCo UI** (v0.5.4) as the primary component library, which is built on Mantine 8.1.1.
 
-**Components Used:**
-- Mantine 8.1.1 components (Button, Badge, AppShell, NavLink, etc.)
-- Mantine layout system (Container, Stack, Grid, Group, etc.)
-- Mantine theme system
+**Components Showcased:**
+- Button (Primary, Secondary, Tertiary variants)
+- Badge, Avatar, Loader, ActionIcon
+- AlertBanner, Modal, Drawer, Notifications
+- Tabs, NavLink, Stepper, Menu
+- TextInput, NumberInput, Checkbox, Switch, Select, Multiselect
+- Progress, Indicator, Dropzone
+- Grid layout system
 
-### Future: ClearCo UI Integration
+**Integration Details:**
+```tsx
+import { ThemeProvider, Button, NavLink, /* ... */ } from '@clearcompany/clearco-ui';
+import '@clearcompany/clearco-ui/lib/main.css';
 
-The project includes `@clearcompany/clearco-ui` as a dependency for future use:
-
-**To integrate ClearCo UI:**
-1. Build clearco-ui: `cd ../clearco-ui && npm run build:all`
-2. Import components from `@clearcompany/clearco-ui/core`
-3. Wrap app with `<ThemeProvider themeName="clearco21-light">`
-4. See clearco-ui documentation at `../clearco-ui/src/gettingStarted.mdx`
+// Wrap app with ThemeProvider
+<ThemeProvider>
+  <App />
+</ThemeProvider>
+```
 
 **For production:**
-Replace the local file reference with the npm registry version:
+Install from the npm registry:
 ```json
-"@clearcompany/clearco-ui": "^0.5.5"
+"@clearcompany/clearco-ui": "^0.5.4"
 ```
 
 Configure npm authentication in `.npmrc`:
@@ -154,6 +177,23 @@ Configure npm authentication in `.npmrc`:
 always-auth=true
 ```
 
+## Pages
+
+- **Overview** (`/`): Homepage with design system introduction
+- **Get Started** (`/get-started/introduction`): Onboarding and setup guides
+- **Guidelines** (`/guidelines`): Design principles and best practices
+- **Components** (`/components`): Interactive component library with live examples organized by category:
+  - Buttons & Actions
+  - Form Inputs
+  - Selection Controls
+  - Feedback & Status
+  - Overlays & Dialogs
+  - Navigation
+  - Layout & Containers
+  - Data Display
+  - File Upload
+- **Resources** (`/resources`): Links to Figma, Storybook, and other design resources
+
 ## Future Enhancements
 
 - [ ] Authentication for partner/acquisition access
@@ -162,6 +202,7 @@ always-auth=true
 - [ ] Component search functionality
 - [ ] Dark mode support
 - [ ] Multi-language support via i18next
+- [ ] Mobile responsive navigation menu
 
 ## License
 
