@@ -1,0 +1,162 @@
+.content-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.content-page__loading,
+.content-page__error {
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+.content-page__error {
+  color: #dc2626;
+}
+
+.content-page__hero {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.content-page__eyebrow {
+  color: #6b7280;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.content-page__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 1rem 0;
+  line-height: 1.1;
+}
+
+.content-page__description {
+  font-size: 1.125rem;
+  color: #4b5563;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.6;
+}
+
+.content-page__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.content-page__article {
+  margin-bottom: 3rem;
+}
+
+.content-section {
+  margin-bottom: 3rem;
+}
+
+.content-section__title {
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 1rem 0;
+}
+
+.content-section__description {
+  font-size: 1rem;
+  color: #6b7280;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.6;
+}
+
+.content-section__body {
+  color: #374151;
+  line-height: 1.7;
+}
+
+.content-section__body h1,
+.content-section__body h2,
+.content-section__body h3 {
+  color: #111827;
+  font-weight: 600;
+  margin: 2rem 0 1rem 0;
+}
+
+.content-section__body h1 {
+  font-size: 2rem;
+}
+
+.content-section__body h2 {
+  font-size: 1.5rem;
+}
+
+.content-section__body h3 {
+  font-size: 1.25rem;
+}
+
+.content-section__body p {
+  margin: 0 0 1rem 0;
+}
+
+.content-section__body ul,
+.content-section__body ol {
+  margin: 0 0 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.content-section__body li {
+  margin-bottom: 0.5rem;
+}
+
+.content-section__body a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.content-section__body a:hover {
+  color: #1d4ed8;
+}
+
+.content-section__body code {
+  background: #f3f4f6;
+  padding: 0.2em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  font-family: 'Monaco', 'Courier New', monospace;
+}
+
+.content-section__body pre {
+  background: #1f2937;
+  color: #f9fafb;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.content-section__body pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.content-page__footer {
+  padding-top: 2rem;
+  border-top: 1px solid #e5e7eb;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .content-page__title {
+    font-size: 2rem;
+  }
+
+  .content-section__title {
+    font-size: 1.5rem;
+  }
+}
+
