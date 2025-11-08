@@ -1,0 +1,27 @@
+{
+  "name": "docs",
+  "version": "1.0.0",
+  "description": "ClearCompany Design System Documentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run copy-assets && eleventy --serve --quiet",
+    "build": "eleventy && npm run copy-assets && npm run search:index",
+    "copy-assets": "mkdir -p _site/css _site/js _site/images && cp -r public/css/* _site/css/ && cp -r public/js/* _site/js/ && cp -r public/images/* _site/images/ 2>/dev/null || true && cp admin/config.yml _site/admin/ 2>/dev/null || true",
+    "search:index": "pagefind --site _site",
+    "debug": "DEBUG=Eleventy* eleventy"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy-img": "^5.0.0",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
+    "@supabase/supabase-js": "^2.39.0",
+    "eleventy-plugin-toc": "^1.1.5",
+    "markdown-it": "^14.0.0",
+    "markdown-it-attrs": "^4.1.6"
+  },
+  "devDependencies": {
+    "decap-cms-app": "^3.3.0",
+    "pagefind": "^1.4.0"
+  }
+}

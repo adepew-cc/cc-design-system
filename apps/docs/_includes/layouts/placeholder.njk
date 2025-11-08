@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+---
+
+<div class="placeholder-page">
+  <div class="placeholder-icon">🚧</div>
+  <h1>{{ title or "Coming Soon" }}</h1>
+  <p class="placeholder-message">
+    This section is currently under construction. Check back soon for {{ section or "content" }}.
+  </p>
+
+  {% if relatedPages %}
+  <div class="placeholder-related">
+    <h2>In the meantime, check out:</h2>
+    <ul>
+      {% for page in relatedPages %}
+      <li><a href="{{ page.href }}">{{ page.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <a href="/" class="button">Return Home</a>
+</div>

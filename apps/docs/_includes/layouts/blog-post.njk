@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+---
+
+<article class="blog-post">
+  <header class="blog-post-header">
+    {% if image %}
+    <img src="{{ image }}" alt="{{ title }}" class="featured-image">
+    {% endif %}
+
+    <h1>{{ title }}</h1>
+
+    <div class="blog-post-meta">
+      <span class="author">By {{ author }}</span>
+      {% if date %}
+      <span class="separator">•</span>
+      <time datetime="{{ date }}">January 8, 2025</time>
+      {% endif %}
+    </div>
+
+    {% if tags and tags.length %}
+    <div class="tags">
+      {% for tag in tags %}
+      <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </header>
+
+  <div class="blog-post-content">
+    {{ content | safe }}
+  </div>
+
+  <footer class="blog-post-footer">
+    <p><a href="/insights/blog">← Back to Blog</a></p>
+  </footer>
+</article>

@@ -1,0 +1,73 @@
+backend:
+  name: git-gateway
+  branch: markdown-cms
+
+media_folder: "apps/docs/public/images/uploads"
+public_folder: "/images/uploads"
+
+# Enable local backend for testing: npx decap-server
+local_backend: true
+
+collections:
+  # Brand Guidelines
+  - name: "brand-guidelines"
+    label: "Brand Guidelines"
+    folder: "apps/docs/pages/brand-guidelines"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Layout", name: "layout", widget: "hidden", default: "layouts/base.njk"}
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "text", required: false}
+      - {label: "Permalink", name: "permalink", widget: "string", hint: "e.g., /brand-guidelines/my-page/"}
+      - {label: "Body", name: "body", widget: "markdown"}
+
+  # Design System
+  - name: "design-system"
+    label: "Design System"
+    folder: "apps/docs/pages/design-system"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Layout", name: "layout", widget: "hidden", default: "layouts/base.njk"}
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "text"}
+      - {label: "Permalink", name: "permalink", widget: "string"}
+      - {label: "Body", name: "body", widget: "markdown"}
+
+  # Documentation
+  - name: "documentation"
+    label: "Documentation"
+    folder: "apps/docs/pages/documentation"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Layout", name: "layout", widget: "hidden", default: "layouts/base.njk"}
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "text"}
+      - {label: "Permalink", name: "permalink", widget: "string"}
+      - {label: "Body", name: "body", widget: "markdown"}
+
+  # Blog Posts
+  - name: "blog"
+    label: "Blog Posts"
+    folder: "apps/docs/pages/insights/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Layout", name: "layout", widget: "hidden", default: "layouts/base.njk"}
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "text"}
+      - {label: "Author", name: "author", widget: "string"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Featured Image", name: "image", widget: "image", required: false}
+      - {label: "Tags", name: "tags", widget: "list", required: false}
+      - {label: "Body", name: "body", widget: "markdown"}

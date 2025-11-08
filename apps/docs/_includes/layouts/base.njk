@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title or site.title }} | {{ site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/main.css">
+
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/images/favicon.ico">
+</head>
+<body>
+  {% include "components/header.njk" %}
+
+  <div class="layout">
+    {% include "components/sidebar.njk" %}
+
+    <main class="main-content">
+      {% if requiresAuth %}
+      <div class="auth-notice">
+        <p>🔒 This page requires authentication. <a href="/login">Sign in</a> to continue.</p>
+      </div>
+      {% endif %}
+
+      {% block content %}
+      {{ content | safe }}
+      {% endblock %}
+    </main>
+  </div>
+
+  {% include "components/footer.njk" %}
+
+  <!-- Pagefind Search -->
+  <script src="/pagefind/pagefind-ui.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', (event) => {
+      new PagefindUI({ element: "#search", showSubResults: true });
+    });
+  </script>
+
+  <!-- Supabase Auth Check for Protected Pages -->
+  <script type="module" src="/js/auth-check.js"></script>
+</body>
+</html>
