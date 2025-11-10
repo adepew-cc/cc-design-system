@@ -1,13 +1,13 @@
 ---
-layout: "layouts/base.njk"
-title: "Logo & Identity"
-description: "Guidelines for logo usage, spacing, colors, and variations."
-permalink: "/brand-guidelines/logo-identity/"
+layout: layouts/base.njk
+title: Logo & Identity
+description: Guidelines for logomark usage, spacing, colors, and variations.
+permalink: /brand-guidelines/logo-identity/
 ---
 
 # Logo & Identity
 
-Guidelines for logo usage, spacing, colors, and variations.
+Guidelines for logomark usage, spacing, colors, and variations.
 
 ## Overview
 

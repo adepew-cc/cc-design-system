@@ -5,47 +5,29 @@ description: A unified hub for brand guidelines, design system documentation, an
 permalink: /
 ---
 
-<div style="text-align: center; padding: 2rem 0;">
-  <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Welcome to ClearCompany's Talent Management Design System</h1>
-  <p style="font-size: 1.25rem; color: var(--color-text-secondary); max-width: 700px; margin: 0 auto 2rem;">
+<div style="text-align: center; padding: var(--mantine-spacing-xl) 0;">
+  <h1 style="font-size: var(--mantine-h1-font-size); margin-bottom: var(--mantine-spacing-md);">Welcome to ClearCompany's Talent Management Design System</h1>
+  <p style="font-size: var(--mantine-font-size-lg); color: var(--mantine-color-gray-7); max-width: 700px; margin: 0 auto var(--mantine-spacing-xl);">
     A unified hub for brand guidelines, design system documentation, and HR technology resources. Built to support collaboration across HR, Talent Acquisition, and Employee Experience teams.
   </p>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
-  <div style="padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-background);">
-    <div style="font-size: 3rem; margin-bottom: 0.75rem;">🎨</div>
-    <h3>Brand Guidelines</h3>
-    <p style="color: var(--color-text-secondary);">Logo, typography, colors, and visual identity standards</p>
-    <a href="/brand-guidelines/color-palette" class="button" style="margin-top: 1rem;">Explore</a>
-  </div>
+<!-- Feature Cards Island -->
+<div id="homepage-features"></div>
 
-  <div style="padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-background);">
-    <div style="font-size: 3rem; margin-bottom: 0.75rem;">📚</div>
-    <h3>Design System</h3>
-    <p style="color: var(--color-text-secondary);">Components, patterns, and design tokens for consistent UI</p>
-    <a href="/design-system/design-tokens" class="button" style="margin-top: 1rem;">View Components</a>
-  </div>
+<script type="module">
+  import { hydrateHomepageFeatures } from '/js/islands/homepage-features.js';
 
-  <div style="padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-background);">
-    <div style="font-size: 3rem; margin-bottom: 0.75rem;">📖</div>
-    <h3>Documentation</h3>
-    <p style="color: var(--color-text-secondary);">Getting started guides and team resources</p>
-    <a href="/documentation/getting-started" class="button" style="margin-top: 1rem;">Get Started</a>
-  </div>
+  window.addEventListener('DOMContentLoaded', () => {
+    const element = document.getElementById('homepage-features');
+    hydrateHomepageFeatures(element);
+  });
+</script>
 
-  <div style="padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-background);">
-    <div style="font-size: 3rem; margin-bottom: 0.75rem;">💼</div>
-    <h3>Resources</h3>
-    <p style="color: var(--color-text-secondary);">Design files, developer tools, and technical documentation</p>
-    <a href="/resources/designers" class="button" style="margin-top: 1rem;">Browse Resources</a>
-  </div>
-</div>
-
-<div style="margin-top: 3rem; padding: 2rem; background: var(--color-background-alt); border-radius: 8px;">
+<div style="margin-top: var(--mantine-spacing-xl); padding: var(--mantine-spacing-xl); background: var(--mantine-color-gray-0); border-radius: var(--mantine-radius-md);">
   <h2>Find What You Need</h2>
   <p>Access brand assets, design components, documentation, and support resources all in one place.</p>
-  <ul style="margin-top: 1rem;">
+  <ul style="margin-top: var(--mantine-spacing-md);">
     <li><a href="/brand-guidelines">Brand Guidelines</a> - Logo, typography, colors, and visual identity standards</li>
     <li><a href="/media-sales/press-kits">Press Kits</a> - Media assets, logos, and brand materials for press and PR</li>
     <li><a href="/design-system">Design System</a> - Components, patterns, and design tokens for consistent UI</li>

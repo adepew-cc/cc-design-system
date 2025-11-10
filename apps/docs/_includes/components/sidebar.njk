@@ -13,12 +13,35 @@
       {% if section.children %}
       <div class="nav-children">
         {% for child in section.children %}
+
+        {# Check if this child has its own children (category with components) #}
+        {% if child.children %}
+        <div class="nav-category" data-category-id="{{ child.id }}">
+          <a href="{{ child.href }}" class="nav-category-link{% if page.url == child.href %} active{% endif %}">
+            {{ child.label }}
+            <span class="nav-category-toggle">▼</span>
+          </a>
+          <div class="nav-category-children">
+            {% for grandchild in child.children %}
+            <a href="{{ grandchild.href }}" class="nav-grandchild-link{% if page.url == grandchild.href %} active{% endif %}">
+              {{ grandchild.label }}
+              {% if grandchild.requiresAuth %}
+              <span class="auth-badge">🔒</span>
+              {% endif %}
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% else %}
+        {# Regular 2-level child without further nesting #}
         <a href="{{ child.href }}" class="nav-child-link{% if page.url == child.href %} active{% endif %}">
           {{ child.label }}
           {% if child.requiresAuth %}
           <span class="auth-badge">🔒</span>
           {% endif %}
         </a>
+        {% endif %}
+
         {% endfor %}
       </div>
       {% endif %}

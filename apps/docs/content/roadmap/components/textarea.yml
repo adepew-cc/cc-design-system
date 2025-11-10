@@ -1,0 +1,44 @@
+---
+# TextArea Component Roadmap Entry
+# Auto-generated - please review and enhance
+
+id: textarea
+name: TextArea
+category: misc
+mantineComponent: false
+mantineVersion: 8.1.1
+status:
+  implementation: Minimal
+  documentation: Complete
+  testing: Unknown
+completeness:
+  overall: 30
+  props: 30
+  variants: 30
+  subComponents: 0
+  accessibility: 30
+implementation:
+  clearCoVersion: 0.5.4-alpha.251006.0
+  filePath: lib/textarea
+  exported: true
+features:
+  implemented:
+    - name: Basic functionality
+      items:
+        - Component exported and available
+  missing: []
+  customAdditions: []
+documentation:
+  exists: true
+  path: apps/docs/pages/design-system/textarea.md
+  quality: Unknown
+  hasExamples: true
+  hasApiReference: false
+  hasDemoIsland: true
+priority: Low
+notes:
+  - Auto-generated entry - needs manual review
+  - Not a standard Mantine component - may be custom
+mantineReference: null
+lastUpdated: '2025-11-08'
+assignedTo: null

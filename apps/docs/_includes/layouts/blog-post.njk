@@ -12,9 +12,9 @@ layout: layouts/base.njk
 
     <div class="blog-post-meta">
       <span class="author">By {{ author }}</span>
-      {% if date %}
+      {% if page.date %}
       <span class="separator">•</span>
-      <time datetime="{{ date }}">January 8, 2025</time>
+      <time datetime="{{ page.date }}">{{ page.date }}</time>
       {% endif %}
     </div>
 

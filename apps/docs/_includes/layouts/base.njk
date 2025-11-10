@@ -6,43 +6,94 @@
   <title>{{ title or site.title }} | {{ site.title }}</title>
   <meta name="description" content="{{ description or site.description }}">
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="/css/main.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Pagefind Search -->
-  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/roadmap.css">
+
+  <!-- ClearCo UI Styles (for component demos) -->
+  <link rel="stylesheet" href="/js/islands/assets/main-VCtwRbLu.css">
+
+  <!-- Polyfill for process.env (required by React) -->
+  <script>
+    window.process = { env: { NODE_ENV: 'production' } };
+  </script>
+
+  <!-- Import Map for bare module specifiers -->
+  <script type="importmap">
+  {
+    "imports": {
+      "@clearcompany/clearco-ui": "/vendor/clearco-ui/main.js",
+      "react": "/js/islands/chunks/main-CvPLOQiM.js",
+      "react-dom": "/js/islands/chunks/main-CvPLOQiM.js",
+      "react/jsx-runtime": "/js/islands/chunks/main-CvPLOQiM.js",
+      "react-aria-components": "https://esm.sh/react-aria-components@1.4.1?external=react,react-dom"
+    }
+  }
+  </script>
+
+  <!-- Islands Runtime - Load BEFORE any islands -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@11ty/is-land@5.0.0/is-land.js"></script>
+
+  <!-- ClearCo UI Web Components -->
+  <script type="module" src="/js/islands/web-components.js"></script>
 
   <!-- Favicon -->
   <link rel="icon" href="/images/favicon.ico">
 </head>
 <body>
-  {% include "components/header.njk" %}
-
-  <div class="layout">
-    {% include "components/sidebar.njk" %}
-
-    <main class="main-content">
-      {% if requiresAuth %}
-      <div class="auth-notice">
-        <p>🔒 This page requires authentication. <a href="/login">Sign in</a> to continue.</p>
+  <!-- AppShell Island - Progressive Enhancement -->
+  <div id="app-shell">
+    <!-- Static fallback content for no-JS users -->
+    <noscript>
+      {% include "components/header.njk" %}
+      <div class="layout">
+        {% include "components/sidebar.njk" %}
+        <main class="main-content">
+          {% if requiresAuth %}
+          <div class="auth-notice">
+            <p>🔒 This page requires authentication. <a href="/login">Sign in</a> to continue.</p>
+          </div>
+          {% endif %}
+          {{ content | safe }}
+        </main>
       </div>
-      {% endif %}
+      {% include "components/footer.njk" %}
+    </noscript>
 
-      {% block content %}
-      {{ content | safe }}
-      {% endblock %}
-    </main>
+    <!-- Initial content will be hydrated by React -->
+    {% if requiresAuth %}
+    <div class="auth-notice">
+      <p>🔒 This page requires authentication. <a href="/login">Sign in</a> to continue.</p>
+    </div>
+    {% endif %}
+    {{ content | safe }}
   </div>
 
-  {% include "components/footer.njk" %}
+  <!-- Hydrate AppShell with React -->
+  <script type="module">
+    import { hydrateAppShell } from '/js/islands/app-shell.js';
 
-  <!-- Pagefind Search -->
-  <script src="/pagefind/pagefind-ui.js"></script>
-  <script>
-    window.addEventListener('DOMContentLoaded', (event) => {
-      new PagefindUI({ element: "#search", showSubResults: true });
+    // Wait for DOM to be ready
+    window.addEventListener('DOMContentLoaded', () => {
+      const appShellElement = document.getElementById('app-shell');
+
+      // Hydrate with React - the existing content will be wrapped
+      hydrateAppShell(appShellElement, {
+        navigationData: {{ navigation | dump | safe }},
+        currentPath: '{{ page.url }}',
+        siteTitle: '{{ site.title }}'
+      });
     });
   </script>
+
+  <!-- Keyboard Shortcuts for Search (Cmd+K / Ctrl+K) -->
+  <script src="/js/search-keyboard.js"></script>
 
   <!-- Supabase Auth Check for Protected Pages -->
   <script type="module" src="/js/auth-check.js"></script>

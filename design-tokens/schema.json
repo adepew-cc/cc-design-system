@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://www.designtokens.org/schemas/v1.0/tokens.json",
+  "title": "Design Tokens Format Module - DTCG v1.0",
+  "description": "JSON Schema for validating design tokens following the W3C Design Tokens Community Group specification v1.0",
+  "type": "object",
+  "properties": {
+    "$description": {
+      "type": "string",
+      "description": "Description of the token file"
+    },
+    "$schema": {
+      "type": "string",
+      "description": "Schema reference"
+    }
+  },
+  "patternProperties": {
+    "^(?!\\$).*$": {
+      "oneOf": [
+        { "$ref": "#/definitions/tokenGroup" },
+        { "$ref": "#/definitions/token" }
+      ]
+    }
+  },
+  "definitions": {
+    "tokenGroup": {
+      "type": "object",
+      "properties": {
+        "$type": {
+          "type": "string",
+          "enum": ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number", "shadow", "string", "typography"]
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$extensions": {
+          "type": "object"
+        }
+      },
+      "patternProperties": {
+        "^(?!\\$).*$": {
+          "oneOf": [
+            { "$ref": "#/definitions/tokenGroup" },
+            { "$ref": "#/definitions/token" }
+          ]
+        }
+      }
+    },
+    "token": {
+      "type": "object",
+      "required": ["$value"],
+      "properties": {
+        "$value": {
+          "description": "The token's value"
+        },
+        "$type": {
+          "type": "string",
+          "enum": ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number", "shadow", "string", "typography"]
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$deprecated": {
+          "oneOf": [
+            { "type": "boolean" },
+            { "type": "string" }
+          ]
+        },
+        "$extensions": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,270 @@
+---
+layout: layouts/base.njk
+title: ClearCo UI Roadmap
+description: Component implementation roadmap and progress tracking
+permalink: /roadmap/
+---
+
+<div class="roadmap-container">
+  <header class="roadmap-header">
+    <h1>ClearCo UI Roadmap</h1>
+    <p class="roadmap-subtitle">
+      Track the implementation status of ClearCo UI components compared to Mantine v{{ roadmapData.metadata.audit.mantineVersion }}
+    </p>
+    <p class="roadmap-meta">
+      Last updated: {{ roadmapData.metadata.audit.lastUpdated }} |
+      ClearCo UI v{{ roadmapData.metadata.audit.clearCoVersion }}
+    </p>
+
+    <div class="roadmap-stats">
+      <div class="stat-card">
+        <h3>{{ roadmapData.stats.total }}</h3>
+        <p>Total Components</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ roadmapData.stats.avgCompleteness }}%</h3>
+        <p>Avg Completeness</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ roadmapData.stats.byStatus['Complete'] or 0 }}</h3>
+        <p>Complete</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ roadmapData.stats.byStatus['Partial'] or 0 }}</h3>
+        <p>Partial</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ roadmapData.stats.withDocs }}</h3>
+        <p>Documented</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ roadmapData.metadata.coverage.totalMantineComponents }}</h3>
+        <p>Mantine Total</p>
+      </div>
+    </div>
+
+    <div class="roadmap-legend">
+      <h3>Status Legend</h3>
+      <div class="legend-items">
+        {% for statusDef in roadmapData.metadata.statusDefinitions %}
+        <div class="legend-item">
+          <span class="status-badge status-{{ statusDef.level | lower | replace(' ', '-') }}"
+                style="background-color: {{ statusDef.color }};">
+            {{ statusDef.level }}
+          </span>
+          <span class="legend-description">{{ statusDef.description }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </header>
+
+  <div class="roadmap-content">
+    <h2>Component Status</h2>
+
+    <!-- Interactive Table Island -->
+    <is-land on:visible>
+      <div id="roadmap-table-root" class="component-demo">
+        <div class="demo-loading" style="padding: 2rem; text-align: center; color: #666;">
+          Loading interactive table...
+        </div>
+      </div>
+      <script type="application/json" id="roadmap-data">
+        {{ roadmapData.components | dump | safe }}
+      </script>
+      <script type="application/json" id="categories-data">
+        {{ roadmapData.categories | dump | safe }}
+      </script>
+      <script type="module">{% raw %}
+        const el = document.getElementById('roadmap-table-root');
+        const componentsScript = document.getElementById('roadmap-data');
+        const categoriesScript = document.getElementById('categories-data');
+        const components = componentsScript ? JSON.parse(componentsScript.textContent) : [];
+        const categories = categoriesScript ? JSON.parse(categoriesScript.textContent) : [];
+        import('/js/islands/roadmap-table.js').then(module => {
+          const hydrateFunction = module.default || module.hydrateRoadmapTable;
+          if (hydrateFunction) {
+            hydrateFunction(el, { components, categories });
+          } else {
+            throw new Error('No hydration function found');
+          }
+        }).catch(err => {
+          console.error('Failed to load roadmap table island:', err);
+          el.innerHTML = '<div class="demo-error" style="padding: 2rem; text-align: center; color: #c92a2a;">Failed to load interactive table. Error: ' + err.message + '</div>';
+        });
+      {% endraw %}</script>
+    </is-land>
+
+    <div class="roadmap-summary">
+      <h3>Coverage by Category</h3>
+      <div class="category-grid">
+        {% for category in roadmapData.categories %}
+        <div class="category-card">
+          <div class="category-header">
+            <span class="category-icon">{{ category.icon }}</span>
+            <h4>{{ category.name }}</h4>
+          </div>
+          <div class="category-stats">
+            <div class="stat">
+              <span class="stat-label">ClearCo:</span>
+              <span class="stat-value">{{ category.clearCoCount }}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Mantine:</span>
+              <span class="stat-value">{{ category.mantineCount }}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Coverage:</span>
+              <span class="stat-value">{{ category.coverage }}%</span>
+            </div>
+          </div>
+          {% set coverageClass = 'low' %}
+          {% if category.coverage >= 70 %}
+            {% set coverageClass = 'high' %}
+          {% elif category.coverage >= 40 %}
+            {% set coverageClass = 'medium' %}
+          {% endif %}
+          <div class="progress-bar">
+            <div class="progress-fill progress-{{ coverageClass }}"
+                 style="width: {{ category.coverage }}%"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="roadmap-summary" style="margin-top: 3rem;">
+      <h3>Update Roadmap Data</h3>
+      <div class="roadmap-legend" style="margin-bottom: 0;">
+        <h4 style="font-size: 1rem; font-weight: 600; margin: 0 0 1rem 0;">Running the Component Analyzer</h4>
+        <p style="color: #666; font-size: 0.875rem; line-height: 1.6; margin-bottom: 1rem;">
+          The roadmap data is automatically generated by analyzing the ClearCo UI package. To update component information after installing a new version of <code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">@clearcompany/clearco-ui</code>:
+        </p>
+
+        <div style="background: #f8f9fa; border-left: 4px solid #228be6; padding: 1rem 1.5rem; margin-bottom: 1rem; border-radius: 4px;">
+          <p style="margin: 0 0 0.5rem 0; font-weight: 600; font-size: 0.875rem;">Run the analyzer:</p>
+          <pre style="background: #1a1a1a; color: #f8f9fa; padding: 0.75rem 1rem; border-radius: 4px; overflow-x: auto; margin: 0; font-size: 0.875rem;"><code>npm run update-roadmap</code></pre>
+        </div>
+
+        <details style="margin-top: 1.5rem;">
+          <summary style="cursor: pointer; font-weight: 600; font-size: 0.875rem; color: #495057; margin-bottom: 0.75rem;">What does the analyzer do?</summary>
+          <ul style="color: #666; font-size: 0.875rem; line-height: 1.6; margin: 0.5rem 0 0 1.5rem; padding: 0;">
+            <li>Scans <code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">@clearcompany/clearco-ui</code> TypeScript definitions</li>
+            <li>Extracts all exported components and their properties</li>
+            <li>Compares with Mantine v{{ roadmapData.metadata.audit.mantineVersion }} reference documentation</li>
+            <li>Calculates completeness percentages for props, variants, and accessibility</li>
+            <li>Generates YAML files in <code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">content/roadmap/components/</code></li>
+            <li>Preserves manual edits and notes on re-run</li>
+            <li>Cross-references with existing documentation pages</li>
+          </ul>
+        </details>
+
+        <details style="margin-top: 1rem;">
+          <summary style="cursor: pointer; font-weight: 600; font-size: 0.875rem; color: #495057; margin-bottom: 0.75rem;">Editing component data</summary>
+          <div style="color: #666; font-size: 0.875rem; line-height: 1.6; margin: 0.5rem 0 0 0;">
+            <p style="margin: 0 0 0.75rem 0;">You can edit component roadmap data in two ways:</p>
+            <ol style="margin: 0 0 0.75rem 1.5rem; padding: 0;">
+              <li><strong>Decap CMS:</strong> Visit <a href="/admin/" style="color: #228be6;">/admin/</a> and navigate to "Roadmap Components"</li>
+              <li><strong>Direct YAML:</strong> Edit files in <code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">content/roadmap/components/*.yml</code></li>
+            </ol>
+            <p style="margin: 0; padding: 0.75rem; background: #fff3bf; border-radius: 4px; font-size: 0.8125rem;">
+              <strong>Note:</strong> Manual edits are preserved when re-running the analyzer. The script only updates auto-generated fields like <code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">implementation</code> and <code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">documentation.exists</code>.
+            </p>
+          </div>
+        </details>
+
+        <details style="margin-top: 1rem;">
+          <summary style="cursor: pointer; font-weight: 600; font-size: 0.875rem; color: #495057; margin-bottom: 0.75rem;">How the Analyzer Works (Technical Details)</summary>
+          <div style="color: #666; font-size: 0.875rem; line-height: 1.6; margin: 0.5rem 0 0 0;">
+            <p style="margin: 0 0 1rem 0;">
+              The <code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">analyze-clearco-ui.js</code> script (286 lines) performs automated static analysis of the ClearCo UI package to generate comprehensive roadmap data comparing it against Mantine v{{ roadmapData.metadata.audit.mantineVersion }}.
+            </p>
+
+            <h5 style="font-size: 0.875rem; font-weight: 600; margin: 1.5rem 0 0.5rem 0; color: #495057;">Analysis Workflow</h5>
+            <ol style="margin: 0 0 1rem 1.5rem; padding: 0; line-height: 1.8;">
+              <li><strong>Parse TypeScript Definitions</strong> - Reads <code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">indexCore.d.ts</code> from installed package</li>
+              <li><strong>Extract Component Exports</strong> - Uses regex to find all component exports, filtering out types, props, hooks, and utilities</li>
+              <li><strong>Categorize Components</strong> - Assigns each component to a category based on name patterns (inputs, buttons, overlays, etc.)</li>
+              <li><strong>Compare with Mantine Reference</strong> - Cross-references with <code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">mantine-reference.js</code> containing metadata for all Mantine components</li>
+              <li><strong>Calculate Completeness</strong> - Determines implementation status and assigns completeness scores (0-100%)</li>
+              <li><strong>Generate YAML Files</strong> - Creates one YAML file per component (preserves existing files)</li>
+              <li><strong>Update Statistics</strong> - Updates <code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">metadata.yml</code> with counts by status and priority</li>
+            </ol>
+
+            <h5 style="font-size: 0.875rem; font-weight: 600; margin: 1.5rem 0 0.5rem 0; color: #495057;">Input Files</h5>
+            <ul style="margin: 0 0 1rem 1.5rem; padding: 0;">
+              <li><code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">node_modules/@clearcompany/clearco-ui/lib/indexCore.d.ts</code> - Component exports</li>
+              <li><code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">scripts/roadmap/mantine-reference.js</code> - Mantine v8.1.1 reference data (props, variants, sizes)</li>
+              <li><code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">content/roadmap/metadata.yml</code> - Global roadmap metadata</li>
+              <li><code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">pages/design-system/*.md</code> - Documentation pages (for cross-reference)</li>
+            </ul>
+
+            <h5 style="font-size: 0.875rem; font-weight: 600; margin: 1.5rem 0 0.5rem 0; color: #495057;">Output Files</h5>
+            <ul style="margin: 0 0 1rem 1.5rem; padding: 0;">
+              <li><code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">content/roadmap/components/*.yml</code> - One file per component (only creates if doesn't exist)</li>
+              <li><code style="background: #f1f3f5; padding: 0.125rem 0.375rem; border-radius: 3px;">content/roadmap/metadata.yml</code> - Updated with statistics and last run date</li>
+            </ul>
+
+            <h5 style="font-size: 0.875rem; font-weight: 600; margin: 1.5rem 0 0.5rem 0; color: #495057;">Component Categorization</h5>
+            <div style="background: #f8f9fa; padding: 0.75rem; border-radius: 4px; margin-bottom: 1rem;">
+              <table style="width: 100%; font-size: 0.8125rem; border-collapse: collapse;">
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                  <td style="padding: 0.25rem 0.5rem 0.25rem 0; font-weight: 600;">inputs</td>
+                  <td style="padding: 0.25rem 0;">TextInput, Checkbox, Switch, Radio, PasswordInput, NumberInput</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                  <td style="padding: 0.25rem 0.5rem 0.25rem 0; font-weight: 600;">buttons</td>
+                  <td style="padding: 0.25rem 0;">Button, Burger</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                  <td style="padding: 0.25rem 0.5rem 0.25rem 0; font-weight: 600;">navigation</td>
+                  <td style="padding: 0.25rem 0;">Tabs, NavLink, Stepper, Breadcrumbs</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                  <td style="padding: 0.25rem 0.5rem 0.25rem 0; font-weight: 600;">overlays</td>
+                  <td style="padding: 0.25rem 0;">Modal, Drawer, Menu, Popover, Tooltip</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                  <td style="padding: 0.25rem 0.5rem 0.25rem 0; font-weight: 600;">dataDisplay</td>
+                  <td style="padding: 0.25rem 0;">Badge, Avatar, Card, Table, Accordion, Indicator</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                  <td style="padding: 0.25rem 0.5rem 0.25rem 0; font-weight: 600;">layout</td>
+                  <td style="padding: 0.25rem 0;">Grid, AppShell, Stack, Group, Flex</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                  <td style="padding: 0.25rem 0.5rem 0.25rem 0; font-weight: 600;">feedback</td>
+                  <td style="padding: 0.25rem 0;">Alert, Loader, Progress, Notification</td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.25rem 0.5rem 0.25rem 0; font-weight: 600;">combobox</td>
+                  <td style="padding: 0.25rem 0;">Select, Autocomplete, MultiSelect</td>
+                </tr>
+              </table>
+            </div>
+
+            <h5 style="font-size: 0.875rem; font-weight: 600; margin: 1.5rem 0 0.5rem 0; color: #495057;">Priority Determination</h5>
+            <ul style="margin: 0 0 1rem 1.5rem; padding: 0;">
+              <li><strong>Critical:</strong> Button, TextInput, Select, Modal, Checkbox, Switch</li>
+              <li><strong>High:</strong> Badge, Avatar, Loader, Progress, Drawer, Tabs, Alert, all inputs/buttons categories</li>
+              <li><strong>Medium:</strong> Layout and typography components</li>
+              <li><strong>Low:</strong> Everything else</li>
+            </ul>
+
+            <h5 style="font-size: 0.875rem; font-weight: 600; margin: 1.5rem 0 0.5rem 0; color: #495057;">Status & Completeness</h5>
+            <ul style="margin: 0 0 1rem 1.5rem; padding: 0;">
+              <li><strong>Complete (85%):</strong> Avatar, Badge</li>
+              <li><strong>Partial (60%):</strong> Button, Tabs, Modal, Select</li>
+              <li><strong>Minimal (30%):</strong> Has documentation but incomplete implementation</li>
+              <li><strong>Not Started (0%):</strong> No documentation page exists</li>
+            </ul>
+
+            <div style="background: #e7f5ff; border-left: 4px solid #228be6; padding: 0.75rem 1rem; margin-top: 1.5rem; border-radius: 4px; font-size: 0.8125rem;">
+              <strong>Important:</strong> The analyzer <strong>only creates files that don't exist</strong>. Existing YAML files are never overwritten, ensuring manual edits are always preserved. Run it safely after every ClearCo UI version update.
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>

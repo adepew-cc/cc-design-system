@@ -28,7 +28,8 @@ export default [
       { id: "design-tokens", label: "Design Tokens", href: "/design-system/design-tokens" },
       { id: "components", label: "Components", href: "/design-system/components" },
       { id: "patterns", label: "Patterns", href: "/design-system/patterns" },
-      { id: "accessibility", label: "Accessibility", href: "/design-system/accessibility" }
+      { id: "accessibility", label: "Accessibility", href: "/design-system/accessibility" },
+      { id: "roadmap", label: "ClearCo UI Roadmap", href: "/roadmap" }
     ]
   },
   {

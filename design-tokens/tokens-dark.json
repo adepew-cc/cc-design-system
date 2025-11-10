@@ -1,0 +1,57 @@
+{
+  "$description": "ClearCo Design System - Dark Mode Token Overrides (DTCG v1.0)",
+  "$schema": "./schema.json",
+  "color": {
+    "$type": "color",
+    "$description": "Dark mode color overrides",
+    "semantic": {
+      "$description": "Semantic colors optimized for dark mode",
+      "text": {
+        "default": {
+          "$value": "{color.primitive.dark.0}",
+          "$description": "Default text color in dark mode"
+        },
+        "secondary": {
+          "$value": "{color.primitive.dark.2}",
+          "$description": "Secondary/muted text color in dark mode"
+        },
+        "disabled": {
+          "$value": "{color.primitive.dark.3}",
+          "$description": "Disabled text color in dark mode"
+        },
+        "inverse": {
+          "$value": "{color.primitive.gray.9}",
+          "$description": "Inverse text color in dark mode (dark)"
+        }
+      },
+      "background": {
+        "default": {
+          "$value": "{color.primitive.dark.7}",
+          "$description": "Default background color in dark mode"
+        },
+        "alt": {
+          "$value": "{color.primitive.dark.6}",
+          "$description": "Alternative background color in dark mode"
+        },
+        "elevated": {
+          "$value": "{color.primitive.dark.8}",
+          "$description": "Elevated surface background in dark mode"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{color.primitive.dark.4}",
+          "$description": "Default border color in dark mode"
+        },
+        "hover": {
+          "$value": "{color.primitive.dark.3}",
+          "$description": "Border color on hover in dark mode"
+        },
+        "focus": {
+          "$value": "{color.primitive.blue.4}",
+          "$description": "Border color on focus in dark mode"
+        }
+      }
+    }
+  }
+}
