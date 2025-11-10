@@ -1,29 +1,19 @@
 import { Outlet } from 'react-router-dom';
 import { Navigation } from '../components/Navigation';
 import { TopBar } from '../components/TopBar';
+import './MainLayout.css';
 
 export function MainLayout() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <div className="main-layout">
       <TopBar />
-      
-      <div style={{ display: 'flex', flex: 1 }}>
-        <aside 
-          style={{ 
-            width: 260, 
-            borderRight: '1px solid #dee2e6',
-            backgroundColor: 'white',
-            flexShrink: 0,
-            position: 'sticky',
-            top: 64,
-            height: 'calc(100vh - 64px)',
-            overflowY: 'auto'
-          }}
-        >
+
+      <div className="main-layout__shell">
+        <aside className="main-layout__sidebar">
           <Navigation />
         </aside>
-        
-        <main style={{ flex: 1, backgroundColor: '#f8f9fa', minHeight: 'calc(100vh - 64px)' }}>
+
+        <main className="main-layout__main">
           <Outlet />
         </main>
       </div>

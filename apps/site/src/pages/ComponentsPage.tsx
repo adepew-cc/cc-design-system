@@ -92,7 +92,7 @@ export function ComponentsPage() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
         
         {/* Buttons & Actions */}
-        <div id="buttons" style={{ scrollMarginTop: '2rem' }}>
+        <div id="buttons" style={{ scrollMarginTop: '6rem' }}>
             <h2 style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>Buttons & Actions</h2>
             
             <ComponentDemo title="Button Variants" description="Three main button variants for different levels of emphasis">
@@ -202,7 +202,7 @@ export function ComponentsPage() {
         </div>
 
         {/* Form Inputs */}
-        <div id="inputs" style={{ scrollMarginTop: '2rem' }}>
+        <div id="inputs" style={{ scrollMarginTop: '6rem' }}>
             <h2 style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>Form Inputs</h2>
 
             <ComponentDemo title="Text Input" description="Standard text input with various configurations">
@@ -299,7 +299,7 @@ export function ComponentsPage() {
         </div>
 
         {/* Selection Controls */}
-        <div id="selections" style={{ scrollMarginTop: '2rem' }}>
+        <div id="selections" style={{ scrollMarginTop: '6rem' }}>
             <h2 style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>Selection Controls</h2>
 
             <ComponentDemo title="Select" description="Single selection dropdown">
@@ -380,7 +380,7 @@ export function ComponentsPage() {
         </div>
 
         {/* Feedback & Status */}
-        <div id="feedback" style={{ scrollMarginTop: '2rem' }}>
+        <div id="feedback" style={{ scrollMarginTop: '6rem' }}>
             <h2 style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>Feedback & Status</h2>
 
             <ComponentDemo title="Badges" description="Labels and tags for status and categorization">
@@ -495,7 +495,7 @@ export function ComponentsPage() {
         </div>
 
         {/* Overlays & Dialogs */}
-        <div id="overlays" style={{ scrollMarginTop: '2rem' }}>
+        <div id="overlays" style={{ scrollMarginTop: '6rem' }}>
             <h2 style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>Overlays & Dialogs</h2>
 
             <ComponentDemo title="Modal" description="Modal dialogs for focused interactions">
@@ -565,7 +565,7 @@ export function ComponentsPage() {
         </div>
 
         {/* Navigation */}
-        <div id="navigation" style={{ scrollMarginTop: '2rem' }}>
+        <div id="navigation" style={{ scrollMarginTop: '6rem' }}>
             <h2 style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>Navigation</h2>
 
             <ComponentDemo title="Tabs" description="Tabbed navigation for organizing content">
@@ -628,7 +628,7 @@ export function ComponentsPage() {
         </div>
 
         {/* Layout & Containers */}
-        <div id="layout" style={{ scrollMarginTop: '2rem' }}>
+        <div id="layout" style={{ scrollMarginTop: '6rem' }}>
             <h2 style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>Layout & Containers</h2>
 
             <ComponentDemo title="Grid" description="Responsive grid system">
@@ -665,7 +665,7 @@ export function ComponentsPage() {
         </div>
 
         {/* Data Display */}
-        <div id="data-display" style={{ scrollMarginTop: '2rem' }}>
+        <div id="data-display" style={{ scrollMarginTop: '6rem' }}>
             <h2 style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>Data Display</h2>
 
             <ComponentDemo title="Avatar" description="User avatars with various sizes and styles">
@@ -691,7 +691,7 @@ export function ComponentsPage() {
         </div>
 
         {/* File Upload */}
-        <div id="upload" style={{ scrollMarginTop: '2rem' }}>
+        <div id="upload" style={{ scrollMarginTop: '6rem' }}>
             <h2 style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>File Upload</h2>
 
             <ComponentDemo title="Dropzone" description="Drag and drop file upload area">

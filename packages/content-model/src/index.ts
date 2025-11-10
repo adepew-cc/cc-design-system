@@ -45,10 +45,13 @@ export interface ContentPage {
 
 export type ContentCategory =
   | 'overview'
+  | 'brand-guidelines'
+  | 'design-system'
+  | 'documentation'
+  | 'resources'
   | 'principles'
   | 'guidelines'
-  | 'components'
-  | 'resources';
+  | 'components';
 
 export interface PageHero {
   eyebrow?: string;

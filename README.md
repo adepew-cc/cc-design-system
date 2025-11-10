@@ -25,23 +25,50 @@ cc-design-system/
 
 ```bash
 # 1. Install dependencies
-pnpm install
+pnpm dev:install
 
 # 2. Build shared packages
-pnpm --filter @cc/design-content-model build
+pnpm dev:build
 
-# 3. Start the backend (in one terminal)
-pnpm --filter server start:dev
-
-# 4. Start the frontend (in another terminal)
-pnpm --filter site dev
+# 3. Start all services (CMS, Backend, Frontend)
+pnpm dev:start
 ```
 
-The site will be available at **http://localhost:5175**
-
-The backend API runs on **http://localhost:3001**
+The site will be available at **http://localhost:5173**  
+The backend API runs on **http://localhost:3001**  
+The CMS admin interface is at **http://localhost:5173/admin**
 
 **Note:** The dev server port may vary. Check the terminal output for the actual port.
+
+### Development Scripts
+
+The project includes convenient scripts for managing the development environment:
+
+```bash
+# Install all dependencies
+pnpm dev:install
+
+# Build all packages and apps
+pnpm dev:build
+
+# Start all services (CMS proxy, Backend, Frontend)
+pnpm dev:start
+
+# Stop all services
+pnpm dev:down
+```
+
+**Individual service commands:**
+```bash
+# Start CMS proxy server only
+pnpm cms
+
+# Start backend only
+pnpm --filter server start:dev
+
+# Start frontend only
+pnpm --filter site dev
+```
 
 ### Development
 
@@ -74,6 +101,42 @@ If this is your first time running the project:
 2. **Build shared packages:** `pnpm --filter @cc/design-content-model build`
 3. **Start both servers** as described above
 4. **Visit** the URL shown in the terminal (typically http://localhost:5175)
+
+### Content Management System (CMS)
+
+The design system includes **Decap CMS** - a visual editor for non-technical users to edit markdown content files.
+
+**To use the CMS:**
+
+The easiest way is to use the development scripts:
+
+```bash
+# Start all services (includes CMS proxy server)
+pnpm dev:start
+```
+
+Then open the CMS in your browser:
+```
+http://localhost:5173/admin
+```
+
+**What you can edit:**
+- Brand Guidelines (logo, colors, typography, etc.)
+- Design System documentation
+- Getting Started guides
+- Resources pages
+
+The CMS provides a user-friendly interface with:
+- Rich text markdown editor
+- Live preview
+- Media uploads
+- Git-based workflow (changes are saved as commits)
+
+**Note:** The CMS config file (`config.yml`) must exist in both:
+- `apps/site/public/admin/config.yml` (for static serving)
+- `config.yml` (workspace root, for decap-server)
+
+When updating the config, update both files to keep them in sync.
 
 ### Troubleshooting
 

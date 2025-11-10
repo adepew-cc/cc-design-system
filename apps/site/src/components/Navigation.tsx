@@ -1,14 +1,40 @@
+import { useMemo } from 'react';
+import type { MouseEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { NavLink } from '@clearcompany/clearco-ui';
+import type { NavigationItem } from '@cc/design-content-model';
+import { useContentIndex } from '../hooks/useContent';
 
 export function Navigation() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { data, isLoading, error } = useContentIndex();
 
-  const isActive = (path: string) => {
-    if (path === '/' && location.pathname === '/') return true;
-    if (path !== '/' && location.pathname.startsWith(path)) return true;
-    return false;
+  const isActivePath = (path: string) => {
+    if (!path) {
+      return false;
+    }
+    // Exact match for root
+    if (path === '/') {
+      return location.pathname === '/';
+    }
+    // For other paths, match exactly or with trailing content after a slash
+    // This prevents /brand-guidelines from matching when on /brand-guidelines-extended
+    return location.pathname === path || location.pathname.startsWith(path + '/');
+  };
+
+  const hasActiveDescendant = (item: NavigationItem): boolean => {
+    const directMatch = item.href ? isActivePath(item.href) : false;
+    if (directMatch) {
+      return true;
+    }
+    return item.children?.some(hasActiveDescendant) ?? false;
+  };
+
+  const handleNavigate = (path: string) => (event: MouseEvent<HTMLElement>) => {
+    if (!path) return;
+    event.preventDefault();
+    navigate(path);
   };
 
   const handleComponentClick = (sectionId: string) => {
@@ -21,43 +47,86 @@ export function Navigation() {
     }, 100);
   };
 
+  const dynamicNavigationItems = useMemo(
+    () => (data?.navigation ?? []).filter((item) => item.href !== '/components'),
+    [data?.navigation],
+  );
+
+  const renderNavigationItem = (item: NavigationItem): React.ReactNode => {
+    const hasChildren = item.children && item.children.length > 0;
+    const active = hasActiveDescendant(item);
+
+    if (hasChildren) {
+      return (
+        <NavLink
+          key={item.id}
+          label={item.label}
+          active={active}
+          defaultOpened={active}
+        >
+          {item.children?.map((child) => renderNavigationItem(child))}
+        </NavLink>
+      );
+    }
+
+    return (
+      <NavLink
+        key={item.id}
+        href={item.href}
+        label={item.label}
+        active={isActivePath(item.href)}
+        onClick={handleNavigate(item.href)}
+      />
+    );
+  };
+
   return (
-    <nav style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+    <nav
+      style={{
+        padding: 'var(--mantine-spacing-md)',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 'var(--mantine-spacing-xs)',
+      }}
+    >
       <NavLink
         href="/"
         label="Overview"
-        active={isActive('/')}
-        onClick={(e) => {
-          e.preventDefault();
-          navigate('/');
-        }}
+        active={isActivePath('/')}
+        onClick={handleNavigate('/')}
       />
-      
-      <NavLink
-        href="/get-started/introduction"
-        label="Get Started"
-        active={isActive('/get-started')}
-        onClick={(e) => {
-          e.preventDefault();
-          navigate('/get-started/introduction');
-        }}
-      />
-      
-      <NavLink
-        href="/guidelines"
-        label="Guidelines"
-        active={isActive('/guidelines')}
-        onClick={(e) => {
-          e.preventDefault();
-          navigate('/guidelines');
-        }}
-      />
-      
+
+      {isLoading && (
+        <span
+          style={{
+            fontSize: 'var(--mantine-font-size-sm)',
+            color: 'var(--mantine-color-dimmed)',
+            padding: 'calc(var(--mantine-spacing-xs) / 2) var(--mantine-spacing-sm)',
+          }}
+        >
+          Loading navigation…
+        </span>
+      )}
+
+      {!isLoading && !error && dynamicNavigationItems.map((item) => renderNavigationItem(item))}
+
+      {error && (
+        <span
+          style={{
+            fontSize: 'var(--mantine-font-size-sm)',
+            color: 'var(--mantine-color-red-6)',
+            padding: 'calc(var(--mantine-spacing-xs) / 2) var(--mantine-spacing-sm)',
+          }}
+        >
+          Unable to load content navigation
+        </span>
+      )}
+
       <NavLink
         label="Components"
-        active={isActive('/components')}
-        defaultOpened={isActive('/components')}
-        onClick={() => navigate('/components')}
+        active={isActivePath('/components')}
+        defaultOpened={isActivePath('/components')}
+        onClick={handleNavigate('/components')}
       >
         <NavLink
           component="button"
@@ -114,16 +183,6 @@ export function Navigation() {
           active={location.hash === '#upload'}
         />
       </NavLink>
-      
-      <NavLink
-        href="/resources"
-        label="Resources"
-        active={isActive('/resources')}
-        onClick={(e) => {
-          e.preventDefault();
-          navigate('/resources');
-        }}
-      />
     </nav>
   );
 }

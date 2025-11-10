@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Content Manager | ClearCompany Design System</title>
+  <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml" />
+</head>
+<body>
+  <!-- Decap CMS -->
+  <script src="https://unpkg.com/decap-cms@^3.3.0/dist/decap-cms.js"></script>
+  <script>
+    // Debug: Check if config is accessible
+    console.log('Decap CMS loaded, checking config...');
+    
+    // Test if config.yml is accessible
+    fetch('/admin/config.yml')
+      .then(response => {
+        console.log('Config file response:', response.status, response.statusText);
+        console.log('Config file content-type:', response.headers.get('content-type'));
+        if (!response.ok) {
+          console.error('Config file not accessible:', response.status);
+        }
+        return response.text();
+      })
+      .then(text => {
+        console.log('Config file content length:', text.length);
+        console.log('Config file preview:', text.substring(0, 200));
+      })
+      .catch(error => {
+        console.error('Error fetching config:', error);
+      });
+  </script>
+</body>
+</html>
+

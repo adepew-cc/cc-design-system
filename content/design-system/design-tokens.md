@@ -1,8 +1,9 @@
 ---
-layout: layouts/base.njk
 title: Design Tokens
-description: Design tokens are the foundational building blocks of our design system.
-permalink: /design-system/design-tokens/
+summary: Design tokens are the foundational building blocks of our design system.
+category: design-system
+navOrder: 2
+navTitle: Design Tokens
 ---
 
 # Design Tokens

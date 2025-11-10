@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '@clearcompany/clearco-ui';
 import { MainLayout } from './layouts/MainLayout';
@@ -26,10 +26,13 @@ function App() {
             <Route path="/" element={<MainLayout />}>
               <Route index element={<HomePage />} />
               <Route path="components" element={<ComponentsPage />} />
-              <Route path="get-started/:slug" element={<ContentPage />} />
-              <Route path="guidelines/:slug" element={<ContentPage />} />
-              <Route path="components/:slug" element={<ContentPage />} />
-              <Route path="resources/:slug" element={<ContentPage />} />
+              <Route path="get-started/*" element={<ContentPage />} />
+              <Route path="brand-guidelines/*" element={<ContentPage />} />
+              <Route path="design-system/*" element={<ContentPage />} />
+              <Route path="guidelines/*" element={<ContentPage />} />
+              <Route path="documentation/*" element={<ContentPage />} />
+              <Route path="resources/*" element={<ContentPage />} />
+              <Route path="introduction" element={<Navigate to="/design-system/introduction" replace />} />
               <Route path=":slug" element={<ContentPage />} />
             </Route>
           </Routes>

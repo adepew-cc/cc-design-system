@@ -1,8 +1,0 @@
----
-layout: layouts/base.njk
-title: Test Year
----
-
-# Test
-
-The year is: {% year %}

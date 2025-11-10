@@ -1,33 +1,29 @@
 ---
-layout: layouts/base.njk
 title: Getting Started
-description: Learn how to integrate the ClearCompany Design System into your project.
-permalink: /documentation/getting-started/
+summary: Learn how to integrate the ClearCompany Design System into your project.
+category: documentation
+navOrder: 1
+navTitle: Getting Started
 ---
 
 # Getting Started
 
 Welcome to the ClearCompany Design System! This guide will help you get up and running quickly.
 
-## Installation
+## Access & Installation
 
-Install the ClearCo UI package:
+The ClearCompany component library is distributed privately for **internal product teams** and **approved partners** only.  
 
-```bash
-npm install @clearcompany/clearco-ui
-```
+- **Internal teams**: follow the installation steps in the Engineering Handbook or request credentials in `#design-system`.  
+- **Partners, acquisitions, and vendors**: contact your ClearCompany partnership lead to receive the integration bundle, which includes compiled assets, design tokens, and implementation guidance.
 
-Or with pnpm:
-
-```bash
-pnpm add @clearcompany/clearco-ui
-```
+> The package is not available on the public npm registry. Commands such as `npm install @clearcompany/clearco-ui` or `pnpm add @clearcompany/clearco-ui` will not succeed outside our managed environment.
 
 ## Basic Setup
 
-Import the theme provider and styles in your application:
+Once you have credentials, add the theme provider and global styles to your application entry point:
 
-```jsx
+```tsx
 import { ThemeProvider } from '@clearcompany/clearco-ui';
 import '@clearcompany/clearco-ui/lib/main.css';
 
@@ -44,9 +40,9 @@ export default App;
 
 ## Using Components
 
-Once set up, you can import and use components:
+After setup you can import components just as you would with any internal library:
 
-```jsx
+```tsx
 import { Button, TextInput, Modal } from '@clearcompany/clearco-ui';
 
 function MyComponent() {

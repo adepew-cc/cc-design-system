@@ -1,8 +1,9 @@
 ---
-layout: layouts/base.njk
-title: Color Palette
-description: Our color system ensures consistency and accessibility across all touchpoints.
-permalink: /brand-guidelines/color-palette/
+title: Color Palette TEST
+summary: Our color system ensures consistency and accessibility across all touchpoints.
+category: brand-guidelines
+navTitle: Color Palette
+navOrder: 1
 ---
 
 # Color Palette

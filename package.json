@@ -13,12 +13,19 @@
   ],
   "scripts": {
     "dev": "pnpm --filter apps/site dev",
+    "cms": "npx decap-server",
+    "dev:install": "pnpm install",
+    "dev:build": "pnpm --filter @cc/design-content-model build && pnpm run -r build",
+    "dev:start": "concurrently -n \"CMS,BACKEND,FRONTEND\" -c \"cyan,magenta,green\" \"pnpm cms\" \"pnpm --filter server start:dev\" \"pnpm --filter site dev\"",
+    "dev:down": "powershell -ExecutionPolicy Bypass -File ./scripts/dev-down.ps1",
     "build": "pnpm run -r build",
     "lint": "pnpm run -r lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,mdx}\""
   },
   "devDependencies": {
     "@types/node": "^24.9.1",
+    "concurrently": "^9.2.1",
+    "decap-server": "^3.4.0",
     "eslint": "^9.38.0",
     "prettier": "^3.6.2",
     "ts-node": "^10.9.2",

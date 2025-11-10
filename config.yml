@@ -1,0 +1,80 @@
+backend:
+  name: git-gateway
+  branch: markdown-cms
+
+media_folder: "content/images"
+public_folder: "/images"
+
+# Enable local backend for testing: npx decap-server
+local_backend: true
+
+collections:
+  # Brand Guidelines
+  - name: "brand-guidelines"
+    label: "Brand Guidelines"
+    folder: "content/brand-guidelines"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "text", required: false}
+      - {label: "Summary", name: "summary", widget: "text", required: false}
+      - {label: "Category", name: "category", widget: "hidden", default: "brand-guidelines"}
+      - {label: "Navigation Label", name: "navTitle", widget: "string", required: false}
+      - {label: "Navigation Order", name: "navOrder", widget: "number", required: false, min: 0}
+      - {label: "Body", name: "body", widget: "markdown"}
+
+  # Design System
+  - name: "design-system"
+    label: "Design System"
+    folder: "content/design-system"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "text"}
+      - {label: "Summary", name: "summary", widget: "text", required: false}
+      - {label: "Category", name: "category", widget: "hidden", default: "design-system"}
+      - {label: "Tags", name: "tags", widget: "list", required: false}
+      - {label: "Navigation Label", name: "navTitle", widget: "string", required: false}
+      - {label: "Navigation Order", name: "navOrder", widget: "number", required: false, min: 0}
+      - {label: "Body", name: "body", widget: "markdown"}
+
+  # Documentation
+  - name: "documentation"
+    label: "Documentation"
+    folder: "content/documentation"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "text"}
+      - {label: "Summary", name: "summary", widget: "text", required: false}
+      - {label: "Category", name: "category", widget: "hidden", default: "documentation"}
+      - {label: "Navigation Label", name: "navTitle", widget: "string", required: false}
+      - {label: "Navigation Order", name: "navOrder", widget: "number", required: false, min: 0}
+      - {label: "Body", name: "body", widget: "markdown"}
+
+  # Resources
+  - name: "resources"
+    label: "Resources"
+    folder: "content/resources"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "text"}
+      - {label: "Summary", name: "summary", widget: "text", required: false}
+      - {label: "Category", name: "category", widget: "hidden", default: "resources"}
+      - {label: "Navigation Label", name: "navTitle", widget: "string", required: false}
+      - {label: "Navigation Order", name: "navOrder", widget: "number", required: false, min: 0}
+      - {label: "Body", name: "body", widget: "markdown"}
+
